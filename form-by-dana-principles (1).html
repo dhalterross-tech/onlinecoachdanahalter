@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORM BY DANA — מדריך עקרונות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0B0A;
+    --ink-2:#15100E;
+    --ink-3:#1E1714;
+    --ember:#FF5A1F;
+    --ember-deep:#C2380F;
+    --amber:#FFB07A;
+    --bone:#F3ECE6;
+    --bone-dim:#B4A79E;
+    --line:rgba(243,236,230,0.10);
+    --line-strong:rgba(243,236,230,0.18);
+    --maxw:820px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--ink);color:var(--bone);
+    font-family:"Heebo",system-ui,sans-serif;font-weight:400;
+    font-size:18px;line-height:1.85;text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(255,90,31,0.10), transparent 55%),
+      radial-gradient(90% 60% at 0% 100%, rgba(194,56,15,0.08), transparent 60%);
+  }
+  .wrap{position:relative;z-index:1;}
+
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,5vw,48px);border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(14,11,10,0.72);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:50;
+  }
+  .wordmark{
+    font-family:"Rubik",sans-serif;font-weight:800;letter-spacing:0.22em;
+    font-size:14px;color:var(--bone);text-decoration:none;white-space:nowrap;
+  }
+  .wordmark b{color:var(--ember);font-weight:800;}
+  .topbar .tag{font-size:12px;letter-spacing:0.16em;color:var(--bone-dim);font-weight:500;}
+
+  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;font-family:"Rubik",sans-serif;
+    font-weight:700;font-size:13px;letter-spacing:0.14em;color:var(--ember);margin:0 0 18px;
+  }
+  .eyebrow::before{content:"";width:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ember-deep),var(--ember));}
+
+  h1,h2,h3{font-family:"Rubik",sans-serif;margin:0;}
+
+  .hero{padding:clamp(64px,12vw,128px) 0 clamp(40px,7vw,72px);}
+  .hero h1{font-weight:900;font-size:clamp(40px,8.5vw,76px);line-height:1.02;letter-spacing:-0.01em;margin:0 0 26px;}
+  .hero h1 .accent{color:var(--ember);display:block;}
+  .hero .lede{font-size:clamp(18px,2.4vw,21px);color:var(--bone-dim);max-width:620px;line-height:1.8;margin:0 0 48px;font-weight:300;}
+
+  .spectrum{margin:0 0 26px;max-width:640px;}
+  .spectrum-bar{
+    position:relative;height:14px;border-radius:30px;
+    background:linear-gradient(90deg,#3a2a22 0%, var(--ember-deep) 32%, var(--ember) 62%, var(--amber) 100%);
+    overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .spectrum-cover{position:absolute;inset:0 0 0 auto;width:100%;background:var(--ink);transform-origin:right center;animation:wipe 1.4s .3s cubic-bezier(.2,.75,.2,1) forwards;}
+  @keyframes wipe{to{transform:scaleX(0);}}
+  .spectrum-mid{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:2px;height:24px;background:var(--bone);border-radius:2px;opacity:.65;}
+  .spectrum-labels{display:flex;justify-content:space-between;margin-top:12px;font-family:"Rubik",sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--bone-dim);}
+  .spectrum-cap{margin-top:14px;font-size:15px;color:var(--bone-dim);font-weight:300;}
+
+  .micro-note{font-size:13px;color:var(--bone-dim);border-top:1px solid var(--line);padding-top:18px;margin-top:40px;max-width:560px;opacity:.8;}
+
+  section.block{padding:clamp(40px,7vw,68px) 0;border-top:1px solid var(--line);}
+  section.block h2{font-weight:800;font-size:clamp(26px,4.6vw,38px);line-height:1.12;letter-spacing:-0.01em;margin:0 0 22px;}
+  section.block p{margin:0 0 20px;color:#E4DAD2;}
+  section.block p:last-child{margin-bottom:0;}
+  section.block strong{color:var(--bone);font-weight:700;}
+
+  .callout{
+    margin:34px 0 8px;padding:26px 28px;border-right:4px solid var(--ember);
+    background:linear-gradient(180deg,var(--ink-2),rgba(21,16,14,0.4));border-radius:8px;
+    font-family:"Rubik",sans-serif;font-weight:600;font-size:clamp(18px,2.5vw,22px);line-height:1.5;color:var(--bone);
+  }
+
+  .principles{list-style:none;margin:28px 0 0;padding:0;counter-reset:p;}
+  .principles li{position:relative;padding:22px 54px 22px 0;border-top:1px solid var(--line);}
+  .principles li::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;right:0;top:22px;font-family:"Rubik",sans-serif;font-weight:800;font-size:14px;color:var(--ember);letter-spacing:.02em;}
+  .principles h3{font-size:19px;font-weight:700;margin:0 0 6px;color:var(--bone);}
+  .principles p{margin:0;color:var(--bone-dim);font-size:16.5px;line-height:1.7;font-weight:300;}
+
+  /* plain (non-numbered) list */
+  .plainlist{list-style:none;margin:24px 0 0;padding:0;}
+  .plainlist li{position:relative;padding:14px 26px 14px 0;border-top:1px solid var(--line);color:#E4DAD2;font-size:16.5px;line-height:1.7;}
+  .plainlist li::before{content:"";position:absolute;right:0;top:23px;width:14px;height:3px;border-radius:2px;background:var(--ember);}
+  .plainlist li b{color:var(--bone);font-family:"Rubik",sans-serif;font-weight:700;}
+
+  /* chips */
+  .taglist{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none;}
+  .taglist li{
+    font-family:"Rubik",sans-serif;font-weight:600;font-size:14px;color:var(--bone);
+    padding:9px 16px;border:1px solid var(--line-strong);border-radius:30px;background:var(--ink-2);
+  }
+
+  .scope{margin-top:8px;padding:clamp(26px,4vw,40px);border-radius:14px;background:radial-gradient(140% 120% at 100% 0%, rgba(255,90,31,0.10), transparent 60%),var(--ink-3);border:1px solid var(--line-strong);}
+  .scope .eyebrow{margin-bottom:14px;}
+  .scope h2{font-weight:800;font-size:clamp(22px,3.6vw,30px);margin:0 0 16px;line-height:1.2;}
+  .scope p{margin:0 0 16px;color:#E4DAD2;}
+  .scope p:last-child{margin-bottom:0;}
+  .ph{color:var(--amber);font-weight:600;border-bottom:1px dashed rgba(255,176,122,0.5);}
+
+  .care{margin-top:8px;padding:26px 28px;border-radius:12px;background:var(--ink-2);border:1px solid var(--line);}
+  .care p{margin:0;color:#E4DAD2;font-size:16.5px;}
+  .care .lead{font-family:"Rubik",sans-serif;font-weight:700;color:var(--bone);font-size:18px;margin-bottom:10px;}
+
+  footer{border-top:1px solid var(--line);padding:clamp(48px,8vw,72px) 0 clamp(40px,6vw,56px);margin-top:8px;}
+  .foot-mark{font-family:"Rubik",sans-serif;font-weight:900;font-size:clamp(28px,7vw,48px);letter-spacing:0.04em;line-height:1;margin:0 0 18px;}
+  .foot-mark b{color:var(--ember);}
+  .foot-row{color:var(--bone-dim);font-size:14px;letter-spacing:.04em;}
+  .foot-row a{color:var(--bone);text-decoration:none;border-bottom:1px solid var(--line-strong);}
+  .foot-row a:hover{color:var(--ember);border-color:var(--ember);}
+  .disclaimer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--bone-dim);opacity:.75;line-height:1.7;max-width:640px;}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px;}
+
+  @media (max-width:560px){
+    body{font-size:17px;}
+    .topbar .tag{display:none;}
+    .callout{padding:22px 22px 22px 18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .spectrum-cover{animation:none;display:none;}
+    *{animation-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a href="#top" class="wordmark">FORM <b>BY</b> DANA</a>
+    <span class="tag">מדריך עקרונות · ליווי אונליין</span>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">חומר רקע ללקוחות</p>
+        <h1>העקרונות שמאחורי<span class="accent">התוכנית שלך</span></h1>
+        <p class="lede">המסמך הזה לא מחליף את התוכנית האישית שלך — הוא נותן לך את התמונה הגדולה. כשמבינים את ה"למה" שמאחורי כל החלטה, הרבה יותר קל לקבל החלטות טובות גם כשאני לא לידך — ולשמור על התוצאה הרבה אחרי שהתהליך "נגמר".</p>
+
+        <div class="spectrum" aria-hidden="true">
+          <div class="spectrum-bar">
+            <span class="spectrum-mid"></span>
+            <span class="spectrum-cover"></span>
+          </div>
+          <div class="spectrum-labels">
+            <span>גרעון</span>
+            <span>איזון</span>
+            <span>עודף</span>
+          </div>
+          <p class="spectrum-cap">כל מסע מתנהל על הציר הזה. כל מה שנעשה יחד נועד לנווט בו במודע — לא במקרה.</p>
+        </div>
+
+        <p class="micro-note">קריאה של כמה דקות. שווה לחזור אליה מדי פעם — דברים מתחברים אחרת ככל שמתקדמים בתהליך.</p>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">יסודות</p>
+        <h2>מה זה בעצם ירידת שומן</h2>
+        <p>הגוף שלך צורך אנרגיה בכל רגע — כדי לנשום, לחשוב, לזוז ולהתאמן. את האנרגיה הזו הוא מקבל מהאוכל, או — כשאין מספיק אוכל — מהרקמות של הגוף עצמו. כשלאורך זמן נכנסת פחות אנרגיה ממה שיוצא, הגוף נאלץ להשלים את ההפרש מהמאגרים שלו, וכך יורד משקל.</p>
+        <p>קלוריה היא פשוט יחידת אנרגיה. אבות המזון נושאים אנרגיה: חלבון ופחמימה מספקים בערך 4 קלוריות לגרם, ושומן — כ‑9 קלוריות לגרם, כלומר צפוף הרבה יותר. (אלכוהול, אגב, מספק כ‑7 קלוריות לגרם, וכמעט בלי ערך תזונתי.) זה מסביר למה מזון שומני "מצטבר" כל כך מהר מבחינת קלוריות.</p>
+        <p>עד כאן זה פשוט. החלק הפחות פשוט הוא לוודא שמה שיורד הוא <strong>שומן ולא שריר</strong> — וכאן נכנסים לתמונה האימון, החלבון והשינה. הגוף יעדיף לשרוף שומן, אבל אם הוא לא "מרגיש" שיש סיבה לשמור על השריר, חלק מהירידה עלול לבוא גם משם.</p>
+        <div class="callout">ירידת שומן היא פשוטה. היא לא קלה — אבל היא פשוטה.</div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">הרכב גוף</p>
+        <h2>למה אנחנו לא רק "מורידים מספר"</h2>
+        <p>המספר על המשקל הוא רק חלק מהסיפור. שני אנשים באותו משקל בדיוק יכולים להיראות ולהרגיש שונה לחלוטין — תלוי בכמה שריר יש להם. המטרה כאן היא לא רק להזיז את המחט, אלא לשמר ואפילו לבנות שריר תוך כדי הירידה.</p>
+        <p>בשביל זה צריך שלושה דברים, ובלעדיהם חלק ניכר מהירידה עלול לבוא מהשריר: <strong>גירוי</strong> (אימוני התנגדות), <strong>חומר גלם</strong> (מספיק חלבון), ו<strong>התאוששות</strong> (בעיקר שינה איכותית). שלושת אלה הם הסיבה שהתוכנית בנויה כמו שהיא בנויה — ולא רק "לאכול פחות".</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">תזונה — תמונה כללית</p>
+        <h2>אוכל, רעב ושובע</h2>
+        <p>רוב הדיאטות לא נכשלות בגלל חוסר ידע. הן נכשלות בגלל <strong>רעב</strong>. אם תוכנית גורמת לתחושת רעב כל היום, אין סיכוי להחזיק אותה לאורך זמן — וכוח רצון לבדו נגמר מהר.</p>
+        <p>הטריק הוא לא להילחם ברעב, אלא לבחור מזונות שמשביעים הרבה ביחס לכמות הקלוריות שבהם. ירקות, חלבון איכותי, סיבים תזונתיים ופירות נותנים תחושת שובע גבוהה ועוזרים להישאר בגרעון בלי סבל. מנגד, מזון מעובד ועתיר שומן או סוכר "נדחס" בקלות — אפשר לאכול ממנו הרבה מאוד בלי בכלל להרגיש מלאים.</p>
+        <p>דרך פשוטה לחשוב על זה: לבנות את רוב הצלחת ממזונות שמשביעים הרבה לכל קלוריה, ולהשאיר "מקום" בתקציב היומי גם לדברים פחות משביעים אבל שמהנים. ככה רוב מה שנכנס תומך בשובע — ויש גמישות בלי לאבד שליטה. שום דבר לא "אסור"; זו שאלה של עדיפויות.</p>
+        <div class="callout">ככל שהמזון משביע יותר לכל קלוריה — ככה קל יותר להחזיק מעמד.</div>
+        <p style="margin-top:34px;">מעבר לקלוריות, יש דפוסים שחוזרים שוב ושוב במחקר אצל אנשים ששומרים על משקל בריא לאורך זמן:</p>
+        <ul class="plainlist">
+          <li><b>חלבון.</b> עדיפות לחלבון קשורה גם לשובע גבוה יותר וגם לשמירה ובניית שריר.</li>
+          <li><b>סיבים תזונתיים.</b> תורמים לשובע ולבריאות מערכת העיכול, ומקלים על שמירה לאורך זמן.</li>
+          <li><b>מזון מלא.</b> כשרוב המזון עבר מינימום עיבוד, הרבה יותר קל לשלוט בכמות — נוטים לאכול יותר ממזון מעובד בלי לשים לב.</li>
+          <li><b>תנועה יומית.</b> יותר פעילות ויותר צעדים ביום נקשרים בעקביות לניהול משקל קל יותר ולבריאות טובה יותר באופן כללי.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 reading the scale -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">לקרוא את המשקל</p>
+        <h2>המספר ביום אחד לא אומר מה שנדמה לך</h2>
+        <p>המשקל קופץ למעלה ולמטה לפי מים, מלח, תוכן המעיים, הורמונים והאימון של אתמול — לפעמים קילו שלם, בלי שום קשר לשומן. בגלל זה אסור להסיק מסקנות ממדידה בודדת.</p>
+        <ul class="plainlist">
+          <li>להישקל <b>בעקביות</b> — בבוקר, אחרי השירותים, לפני אוכל, בערך באותם תנאים.</li>
+          <li>להסתכל על <b>מגמה של שבועות</b>, לא על מספר של יום בודד. יום אחד לא מספר סיפור.</li>
+          <li>בתחילת חיטוב נופלים לרוב כמה ק"ג די מהר — חלק גדול מזה <b>מים, לא שומן</b>. אל תתרגשי מזה יותר מדי, וגם אל תיבהלי כשהקצב מתמתן אחר כך. זה נורמלי לחלוטין.</li>
+        </ul>
+        <p style="margin-top:28px;">התאמות נעשות <strong>בעדינות</strong>, לפי המגמה לאורך כמה שבועות — לא מתוך חוסר סבלנות. זה לא מרוץ; ירידה עקבית ומתונה מנצחת קפיצות אגרסיביות שמובילות ל"יו-יו". את המספרים המדויקים של ההתאמה נכוון יחד עם הדיאטנ/ית.</p>
+      </div>
+    </section>
+
+    <!-- 5 training -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">אימון</p>
+        <h2>מה באמת בונה ושומר שריר</h2>
+        <p>האימון הוא מה שאומר לגוף: "את השריר הזה אני צריך — אל תיגע בו". שריר גדל רק כשנותנים לו סיבה. מאמץ קל ושגרתי לא מייצר הסתגלות — בדיוק כמו שפעולות יומיומיות לא מגדילות שריר. מה שבונה הוא הסטים שבהם באמת מתאמצים, קרוב לכשל. אלה העקרונות שמכתיבים את התוכנית:</p>
+        <ol class="principles">
+          <li>
+            <h3>בחירת תרגילים</h3>
+            <p>תרגילים שמכסים את כל קבוצות השריר העיקריות, ושמבצעים אותם בעקביות. עדיף תרגיל טוב שחוזרים עליו, על פני תרגיל "מושלם" שמתחלף כל שבוע.</p>
+          </li>
+          <li>
+            <h3>עצימות וקרבה לכשל</h3>
+            <p>סט בונה שריר רק כשהוא מאתגר באמת. כלל אצבע: לעבוד עד מרחק של חזרה–שתיים מכשל טכני. משקל קל מדי, שאפשר להמשיך איתו עוד המון חזרות, פשוט לא נותן לגוף סיבה להשתנות.</p>
+          </li>
+          <li>
+            <h3>תדירות</h3>
+            <p>אימון קבוצת שריר פעם בשבוע כבר מספיק לגירוי. פיזור על פני 2–3 פעמים בשבוע יכול לתת קצת יותר. בתוכנית בחרנו במבנה גוף מלא שחוזר על עצמו — יעיל, ופשוט להתמדה.</p>
+          </li>
+          <li>
+            <h3>נפח</h3>
+            <p>אין צורך בכמויות מטורפות של סטים. כמות מתונה ועקבית, שמתקדמת עם הזמן, עושה את העבודה הרבה יותר טוב מ"להציף" את השריר.</p>
+          </li>
+          <li>
+            <h3>עומס מתקדם</h3>
+            <p>זה המצפן של האימון. אם לאורך זמן מצליחים להוסיף חזרה, להוסיף משקל או לשפר טכניקה — הגוף מסתגל, וזה הסימן הכי טוב שאנחנו בכיוון. (חשוב לדעת: גם שיפור בכוח לא תמיד שווה לשריר חדש — יש גם הסתגלות עצבית — אבל התקדמות עקבית לאורך זמן היא סימן מצוין.)</p>
+          </li>
+        </ol>
+        <p style="margin-top:30px;">התרגילים בתוכנית מכסים את כל הגוף דרך דפוסי תנועה בסיסיים:</p>
+        <ul class="taglist">
+          <li>דחיקה — חזה/כתפיים</li>
+          <li>משיכה — גב</li>
+          <li>כיפוף ירך — אחורי ירך/ישבן</li>
+          <li>סקוואט — ארבע ראשי/ישבן</li>
+          <li>בידוד — יד קדמית</li>
+          <li>בידוד — יד אחורית</li>
+          <li>בידוד — כתף צדדית</li>
+          <li>שוקיים</li>
+        </ul>
+        <div class="callout">בגרעון קשה יותר להתקדם בכוח. אם המשקלים עומדים במקום בתקופת חיטוב — זה לא בזבוז. דווקא האימונים האלה הם מה ששומר על השריר בזמן שהשומן יורד.</div>
+      </div>
+    </section>
+
+    <!-- 6 maintenance -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">שמירה</p>
+        <h2>כשהדיאטה "נגמרת" — היא לא</h2>
+        <p>הטעות הכי נפוצה היא להגיע ליעד ולהשתחרר לגמרי. הגעתם ליעד — ומגיע לכם להיות גאים. אבל החיטוב הוא השלב הראשון, לא הסוף. רוב מי שמורידים הרבה משקל מחזירים אותו, פשוט כי הם חוזרים בבת אחת לכל ההרגלים הישנים.</p>
+        <p>למה אנשים עולים כל כך הרבה מיד בסוף חיטוב? לרוב כמה דברים ביחד: קפיצה גדולה בקלוריות, ירידה חדה בפעילות (פתאום הרבה פחות צעדים ביום), חזרה למזונות שקל לאכול מהם יותר מדי, ובעיקר — חוסר היצמדות לתוכנית שתכננו. כל אחד מאלה לבד מתון; ביחד זו עלייה מהירה.</p>
+        <p>לכן המעבר הנכון הוא לשמור על בסיס דומה לזה שהיה בחיטוב, להמשיך בפעילות, ולעלות בקלוריות <strong>בהדרגה</strong> — בעיקר דרך מזון משביע — עד שהרעב מתייצב. אצל חלק זה לוקח שבוע-שבועיים, אצל אחרים חודשים. סבלנות.</p>
+        <p>שימו לב: כמעט תמיד יהיה זינוק קטן במשקל מיד אחרי שמעלים קלוריות. <strong>זה לא שומן</strong> — אלה בעיקר מים וגליקוגן שחוזרים למאגרים. אל תיבהלו. השבועות הראשונים אחרי חיטוב לא מלמדים דבר על מגמה. תנו לגוף להתייצב, ותסתכלו על התמונה הגדולה: ביצועים באימון ותמונות התקדמות — לא רק המספר על המשקל.</p>
+      </div>
+    </section>
+
+    <!-- 7 building -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">בנייה</p>
+        <h2>שלב בנייה (במקום "מסה")</h2>
+        <p>אני מעדיפה את המונח "שלב בנייה" על פני "מסה". המטרה היא <strong>לבנות שריר</strong> — לא סתם להעלות במשקל. לפעמים, במיוחד כשיחסית חדשים לאימונים או כשמתחילים עם קצת יותר שומן, אפשר אפילו לבנות שריר תוך כדי שמירה על המשקל או ירידה קלה.</p>
+        <p>כדאי לחשוב על בניית שריר כעל סבירות, לא כעל מתג: בעודף קלורי כמעט בוודאות יש מספיק אנרגיה לבנייה (השאלה רק כמה מזה הולך לשריר מול שומן). באיזון עדיין סביר לבנות, אבל פחות. בגרעון אפשרי, אך הסיכוי קטֵן — ובירידה מהירה מאוד הסיכוי לבנות שריר נוסף קלוש. בדיוק בגלל זה <strong>ההתקדמות באימון</strong>, ולא המספר על המשקל, היא מה שמכוון את כמות האנרגיה.</p>
+        <p>עולים לאט. ניסיון לזרז את התהליך בעליות גדולות מוביל בעיקר לעלייה בשומן ולתחושה שצריך שוב לחטב — וכך נכנסים למעגל של מעלה-יורד שעוצר התקדמות. ואם עולים מהר במשקל ובכל זאת לא מתקדמים בכוח — התשובה כמעט תמיד היא לא "עוד אוכל", אלא לבחון את האימון או את הציפיות. אחרי כמה שנות אימון נכון, בניית שריר היא איטית, וזה בסדר גמור.</p>
+        <div class="callout">כשעושים את זה נכון — אחרי חיטוב אחד אפשר להישאר באחוז שומן בריא לאורך החיים. לא צריך לחטב כל שנה מחדש.</div>
+      </div>
+    </section>
+
+    <!-- 8 wellbeing -->
+    <section class="block reveal">
+      <div class="container">
+        <p class="eyebrow">היחס לעצמך</p>
+        <h2>הכלים נועדו לתת שליטה — לא לשלוט בך</h2>
+        <p>כל מה שכתוב כאן נועד לתת לך שליטה על הגוף — לא להפך. לאורך הדרך כדאי לשים לב לעצמך באותה רצינות שבה שמים לב למספרים.</p>
+        <div class="care">
+          <p class="lead">מתי עוצרים ומדברים</p>
+          <p>אם מתחילים לפחד לאכול משהו שלא נשקל, נמנעים מאירועים חברתיים בגלל התפריט, או חושבים על אוכל ומשקל מהבוקר עד הלילה — זה הזמן לדבר. עם מישהו קרוב, עם איש מקצוע, או איתי ישירות. אנחנו עושים את זה כדי לחיות טוב יותר, לא כדי לסבול. בריאות נפשית קודמת לכל יעד אסתטי, תמיד.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- scope -->
+    <section class="block reveal">
+      <div class="container">
+        <div class="scope">
+          <p class="eyebrow">תזונה אישית</p>
+          <h2>על מה אני אחראית — ומה דרך דיאטנ/ית</h2>
+          <p>חשוב לי להיות שקופה איתך: קביעת יעד קלוריות ומאקרו אישי, ובניית תפריט מותאם, הם תחום של דיאטנ/ית קליני/ת מוסמכ/ת — ולא חלק מהליווי שלי.</p>
+          <p>בליווי שלי אני מתמקדת ב<strong>אימון, בהרגלים ובעקרונות בני-הקיימא</strong> שמופיעים כאן. את ההיבט התזונתי האישי מקבלים דרך <span class="ph">[שם הדיאטנ/ית — שותפ/ת ההפניה]</span>.</p>
+          <p>ככה כל אחת עושה את מה שהיא הכי טובה בו — ואתם מקבלים ליווי שלם, מקצועי ובטוח.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="reveal">
+    <div class="container">
+      <p class="foot-mark">FORM <b>BY</b> DANA</p>
+      <p class="foot-row">ליווי כושר אונליין · יצירת קשר: <a href="mailto:dhalterross@gmail.com">dhalterross@gmail.com</a></p>
+      <p class="disclaimer">המידע במסמך זה הוא חינוכי וכללי בלבד, ואינו מהווה ייעוץ רפואי או תזונתי אישי. לפני תחילת תהליך תזונה או תוכנית אימונים מומלץ להתייעץ עם איש מקצוע מתאים בתחום הבריאות. כל גוף מגיב אחרת — בכל שאלה או חשש, פני אליי או אל הדיאטנ/ית.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      items.forEach(function(el){el.classList.add('in');});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  })();
+</script>
+</body>
+</html>
